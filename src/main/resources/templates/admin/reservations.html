@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservations - Carista Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <div class="alert alert-success" th:if="${param.success}">Status updated successfully!</div>
+
+    <h1>All Reservations</h1>
+
+    <div class="card" th:if="${!reservations.isEmpty()}">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>User</th>
+                    <th>Car</th>
+                    <th>Type</th>
+                    <th>Dates</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="r : ${reservations}">
+                    <td th:text="${r.id}"></td>
+                    <td th:text="${r.user.fullName}"></td>
+                    <td th:text="${r.car.brand + ' ' + r.car.model}"></td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${r.type.name() == 'RENT'} ? 'badge-rent' : 'badge-purchase'"
+                              th:text="${r.type}"></span>
+                    </td>
+                    <td>
+                        <span th:if="${r.startDate != null}"
+                              th:text="${r.startDate + ' → ' + r.endDate}"></span>
+                        <span th:if="${r.startDate == null}">—</span>
+                    </td>
+                    <td th:text="'$' + ${#numbers.formatDecimal(r.totalPrice, 1, 2)}"></td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="'badge-' + ${r.status.name().toLowerCase()}"
+                              th:text="${r.status}"></span>
+                    </td>
+                    <td>
+                        <form method="post" th:action="@{/admin/reservations/{id}/status(id=${r.id})}">
+                            <select name="status"
+                                    style="padding:0.3rem; border-radius:4px; border:1px solid #ccc; margin-right:0.3rem;">
+                                <option value="PENDING"   th:selected="${r.status.name() == 'PENDING'}">PENDING</option>
+                                <option value="CONFIRMED" th:selected="${r.status.name() == 'CONFIRMED'}">CONFIRMED</option>
+                                <option value="CANCELLED" th:selected="${r.status.name() == 'CANCELLED'}">CANCELLED</option>
+                                <option value="COMPLETED" th:selected="${r.status.name() == 'COMPLETED'}">COMPLETED</option>
+                            </select>
+                            <button type="submit" class="btn btn-primary"
+                                    style="padding:0.3rem 0.7rem; font-size:0.8rem;">Update</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="empty-state" th:if="${reservations.isEmpty()}">
+        <h3>No reservations yet</h3>
+    </div>
+</div>
+</body>
+</html>

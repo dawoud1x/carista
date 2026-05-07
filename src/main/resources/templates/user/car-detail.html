@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${car.brand + ' ' + car.model + ' - Carista'}"></title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <a th:href="@{/user/cars}" class="btn btn-secondary" style="margin-bottom:1rem;">&larr; Back to Cars</a>
+
+    <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+    <div class="card">
+        <h1 th:text="${car.brand + ' ' + car.model}"></h1>
+        <p style="color:#666; margin-bottom:1.5rem;" th:text="${car.description}"></p>
+
+        <div class="profile-info" style="margin-bottom:1.5rem;">
+            <div class="profile-field">
+                <div class="label">Brand</div>
+                <div class="value" th:text="${car.brand}"></div>
+            </div>
+            <div class="profile-field">
+                <div class="label">Model</div>
+                <div class="value" th:text="${car.model}"></div>
+            </div>
+            <div class="profile-field">
+                <div class="label">Year</div>
+                <div class="value" th:text="${car.year}"></div>
+            </div>
+            <div class="profile-field">
+                <div class="label">Status</div>
+                <div class="value" style="color:#2e7d32;">Available</div>
+            </div>
+        </div>
+
+        <hr>
+
+        <h2>Rent This Car</h2>
+        <p>Price: <strong style="color:#2e7d32;">
+            $<span th:text="${#numbers.formatDecimal(car.pricePerDay, 1, 2)}"></span>/day
+        </strong></p>
+        <form method="post" th:action="@{/user/cars/{id}/rent(id=${car.id})}" style="margin-top:1rem;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+                <div class="form-group">
+                    <label for="startDate">Start Date</label>
+                    <input type="date" id="startDate" name="startDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="endDate">End Date</label>
+                    <input type="date" id="endDate" name="endDate" required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-success">Confirm Rental</button>
+        </form>
+
+        <hr>
+
+        <h2>Purchase This Car</h2>
+        <p>Price: <strong style="color:#1a237e;">
+            $<span th:text="${#numbers.formatDecimal(car.purchasePrice, 1, 2)}"></span>
+        </strong></p>
+        <form method="post" th:action="@{/user/cars/{id}/purchase(id=${car.id})}" style="margin-top:1rem;">
+            <button type="submit" class="btn btn-primary"
+                    onclick="return confirm('Are you sure you want to purchase this car?')">
+                Purchase Now
+            </button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

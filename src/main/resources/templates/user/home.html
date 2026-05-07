@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Home - Carista</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <h1>Welcome, <span th:text="${user.fullName}"></span>!</h1>
+    <p style="color:#666; margin-bottom:2rem;">Browse our available cars below or check your history.</p>
+
+    <h2>Available Cars</h2>
+    <div class="car-grid" th:if="${!cars.isEmpty()}">
+        <div class="car-card" th:each="car : ${cars}">
+            <h3 th:text="${car.brand + ' ' + car.model}"></h3>
+            <p>Year: <strong th:text="${car.year}"></strong></p>
+            <p th:text="${car.description}"></p>
+            <div class="price">Rent: $<span th:text="${#numbers.formatDecimal(car.pricePerDay, 1, 2)}"></span>/day</div>
+            <div class="price" style="color:#1a237e;">Buy: $<span th:text="${#numbers.formatDecimal(car.purchasePrice, 1, 2)}"></span></div>
+            <div class="actions">
+                <a th:href="@{/user/cars/{id}(id=${car.id})}" class="btn btn-primary">View Details</a>
+            </div>
+        </div>
+    </div>
+    <div class="empty-state" th:if="${cars.isEmpty()}">
+        <h3>No cars available at the moment</h3>
+        <p>Check back later!</p>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My History - Carista</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <div class="alert alert-success" th:if="${param.success != null and param.success[0] == 'rented'}">
+        Car rented successfully!
+    </div>
+    <div class="alert alert-success" th:if="${param.success != null and param.success[0] == 'purchased'}">
+        Car purchased successfully!
+    </div>
+
+    <h1>My Transaction History</h1>
+
+    <div class="card" th:if="${!reservations.isEmpty()}">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Car</th>
+                    <th>Type</th>
+                    <th>Dates</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="r : ${reservations}">
+                    <td th:text="${r.id}"></td>
+                    <td th:text="${r.car.brand + ' ' + r.car.model}"></td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${r.type.name() == 'RENT'} ? 'badge-rent' : 'badge-purchase'"
+                              th:text="${r.type}"></span>
+                    </td>
+                    <td>
+                        <span th:if="${r.startDate != null}"
+                              th:text="${r.startDate + ' → ' + r.endDate}"></span>
+                        <span th:if="${r.startDate == null}">—</span>
+                    </td>
+                    <td th:text="'$' + ${#numbers.formatDecimal(r.totalPrice, 1, 2)}"></td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="'badge-' + ${r.status.name().toLowerCase()}"
+                              th:text="${r.status}"></span>
+                    </td>
+                    <td th:text="${#temporals.format(r.createdAt, 'dd MMM yyyy')}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="empty-state" th:if="${reservations.isEmpty()}">
+        <h3>No transactions yet</h3>
+        <p>Start by browsing our available cars.</p>
+        <a th:href="@{/user/cars}" class="btn btn-primary" style="margin-top:1rem;">Browse Cars</a>
+    </div>
+</div>
+</body>
+</html>

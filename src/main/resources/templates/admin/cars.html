@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Cars - Carista Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <div class="alert alert-success" th:if="${param.success != null and param.success[0] == 'added'}">Car added successfully!</div>
+    <div class="alert alert-success" th:if="${param.success != null and param.success[0] == 'updated'}">Car updated successfully!</div>
+    <div class="alert alert-success" th:if="${param.success != null and param.success[0] == 'deleted'}">Car deleted successfully!</div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+        <h1>Manage Cars</h1>
+        <a th:href="@{/admin/cars/add}" class="btn btn-primary">+ Add Car</a>
+    </div>
+
+    <div class="card" th:if="${!cars.isEmpty()}">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Year</th>
+                    <th>Rent/Day</th>
+                    <th>Purchase</th>
+                    <th>Available</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="car : ${cars}">
+                    <td th:text="${car.id}"></td>
+                    <td th:text="${car.brand}"></td>
+                    <td th:text="${car.model}"></td>
+                    <td th:text="${car.year}"></td>
+                    <td th:text="'$' + ${#numbers.formatDecimal(car.pricePerDay, 1, 2)}"></td>
+                    <td th:text="'$' + ${#numbers.formatDecimal(car.purchasePrice, 1, 2)}"></td>
+                    <td>
+                        <span th:text="${car.available ? 'Yes' : 'No'}"
+                              th:style="${car.available} ? 'color:#2e7d32;font-weight:600;' : 'color:#c62828;font-weight:600;'">
+                        </span>
+                    </td>
+                    <td>
+                        <a th:href="@{/admin/cars/edit/{id}(id=${car.id})}"
+                           class="btn btn-warning" style="margin-right:0.3rem;">Edit</a>
+                        <form method="post" th:action="@{/admin/cars/delete/{id}(id=${car.id})}"
+                              style="display:inline;" onsubmit="return confirm('Delete this car?')">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="empty-state" th:if="${cars.isEmpty()}">
+        <h3>No cars in the system</h3>
+        <a th:href="@{/admin/cars/add}" class="btn btn-primary" style="margin-top:1rem;">Add your first car</a>
+    </div>
+</div>
+</body>
+</html>

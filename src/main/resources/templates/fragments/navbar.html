@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="navbar">
+    <a class="logo" th:href="${user.role.name() == 'ADMIN'} ? '/admin/home' : '/user/home'">Carista</a>
+    <div class="nav-links">
+        <th:block th:if="${user.role.name() == 'USER'}">
+            <a th:href="@{/user/home}">Home</a>
+            <a th:href="@{/user/cars}">Browse Cars</a>
+            <a th:href="@{/user/history}">My History</a>
+            <a th:href="@{/user/profile}">Profile</a>
+        </th:block>
+        <th:block th:if="${user.role.name() == 'ADMIN'}">
+            <a th:href="@{/admin/home}">Dashboard</a>
+            <a th:href="@{/admin/cars}">Cars</a>
+            <a th:href="@{/admin/users}">Users</a>
+            <a th:href="@{/admin/reservations}">Reservations</a>
+            <a th:href="@{/admin/profile}">Profile</a>
+        </th:block>
+        <span style="color:#ccd6f6; margin-left:1.5rem; font-size:0.9rem;"
+              th:text="'Hello, ' + ${user.fullName}"></span>
+        <a class="logout-btn" th:href="@{/logout}">Logout</a>
+    </div>
+</nav>
+</body>
+</html>

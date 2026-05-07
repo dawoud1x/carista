@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Carista Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <h1>Admin Dashboard</h1>
+    <p style="color:#666; margin-bottom:2rem;">
+        Welcome back, <span th:text="${user.fullName}"></span>.
+    </p>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number" th:text="${totalCars}"></div>
+            <div class="stat-label">Total Cars</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" th:text="${totalUsers}"></div>
+            <div class="stat-label">Registered Users</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" th:text="${totalReservations}"></div>
+            <div class="stat-label">Total Reservations</div>
+        </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1rem;">
+        <a th:href="@{/admin/cars/add}" class="btn btn-primary" style="text-align:center; padding:1rem;">
+            + Add New Car
+        </a>
+        <a th:href="@{/admin/users}" class="btn btn-secondary" style="text-align:center; padding:1rem;">
+            Manage Users
+        </a>
+        <a th:href="@{/admin/reservations}" class="btn btn-success" style="text-align:center; padding:1rem;">
+            View Reservations
+        </a>
+    </div>
+</div>
+</body>
+</html>
