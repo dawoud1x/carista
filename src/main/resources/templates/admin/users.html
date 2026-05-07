@@ -8,6 +8,9 @@
 <body>
 <div th:replace="~{fragments/navbar :: navbar}"></div>
 <div class="container">
+    <div class="alert alert-success" th:if="${param.success != null and param.success[0] == 'deleted'}">User deleted successfully!</div>
+    <div class="alert alert-error" th:if="${param.error != null and param.error[0] == 'self'}">You cannot delete your own account!</div>
+
     <h1>All Users</h1>
     <div class="card">
         <table>
@@ -18,11 +21,12 @@
                     <th>Email</th>
                     <th>Role</th>
                     <th>Joined</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
-                <tr th:each="u : ${users}">
-                    <td th:text="${u.id}"></td>
+                <tr th:each="u, stat : ${users}">
+                    <td th:text="${stat.count}"></td>
                     <td th:text="${u.fullName}"></td>
                     <td th:text="${u.email}"></td>
                     <td>
@@ -31,6 +35,14 @@
                               th:text="${u.role}"></span>
                     </td>
                     <td th:text="${#temporals.format(u.createdAt, 'dd MMM yyyy')}"></td>
+                    <td>
+                        <form method="post" th:action="@{/admin/users/delete/{id}(id=${u.id})}"
+                              style="display:inline;"
+                              onsubmit="return confirm('Delete this user and all their reservations?')">
+                            <button type="submit" class="btn btn-danger"
+                                    th:disabled="${u.role.name() == 'ADMIN'}">Delete</button>
+                        </form>
+                    </td>
                 </tr>
             </tbody>
         </table>

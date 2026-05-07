@@ -1,6 +1,7 @@
 package com.carista.controller;
 
 import com.carista.model.*;
+import com.carista.service.AsyncLogService;
 import com.carista.service.CarService;
 import com.carista.service.ReservationService;
 import com.carista.service.UserService;
@@ -26,6 +27,9 @@ public class UserController {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private AsyncLogService asyncLogService;
 
     private User getLoggedInUser(HttpSession session) {
         return (User) session.getAttribute("loggedInUser");
@@ -90,7 +94,16 @@ public class UserController {
             return "user/car-detail";
         }
 
-        reservationService.rentCar(user, carOpt.get(), startDate, endDate);
+        Reservation reservation = reservationService.rentCar(user, carOpt.get(), startDate, endDate);
+
+        // Log the reservation asynchronously in a background thread
+        asyncLogService.logReservation(
+                user.getFullName(),
+                carOpt.get().getBrand() + " " + carOpt.get().getModel(),
+                "RENT",
+                reservation.getTotalPrice()
+        );
+
         return "redirect:/user/history?success=rented";
     }
 
@@ -109,7 +122,16 @@ public class UserController {
         car.setAvailable(false);
         carService.save(car);
 
-        reservationService.purchaseCar(user, car);
+        Reservation reservation = reservationService.purchaseCar(user, car);
+
+        // Log the reservation asynchronously in a background thread
+        asyncLogService.logReservation(
+                user.getFullName(),
+                car.getBrand() + " " + car.getModel(),
+                "PURCHASE",
+                reservation.getTotalPrice()
+        );
+
         return "redirect:/user/history?success=purchased";
     }
 

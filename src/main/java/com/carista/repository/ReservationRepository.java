@@ -8,4 +8,5 @@ import java.util.List;
 public interface ReservationRepository extends JpaRepository<Reservation, Long> {
     List<Reservation> findByUserOrderByCreatedAtDesc(User user);
     List<Reservation> findAllByOrderByCreatedAtDesc();
+    void deleteByUser(User user);
 }

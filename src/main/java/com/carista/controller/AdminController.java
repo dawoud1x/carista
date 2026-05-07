@@ -123,6 +123,17 @@ public class AdminController {
         return "admin/users";
     }
 
+    @PostMapping("/users/delete/{id}")
+    public String deleteUser(@PathVariable Long id, HttpSession session) {
+        if (!isAdmin(session)) return "redirect:/login";
+        User currentAdmin = getLoggedInUser(session);
+        if (currentAdmin.getId().equals(id)) {
+            return "redirect:/admin/users?error=self";
+        }
+        userService.deleteUser(id);
+        return "redirect:/admin/users?success=deleted";
+    }
+
     @GetMapping("/reservations")
     public String reservations(HttpSession session, Model model) {
         if (!isAdmin(session)) return "redirect:/login";

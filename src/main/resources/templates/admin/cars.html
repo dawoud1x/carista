@@ -32,13 +32,13 @@
                 </tr>
             </thead>
             <tbody>
-                <tr th:each="car : ${cars}">
-                    <td th:text="${car.id}"></td>
+                <tr th:each="car, stat : ${cars}">
+                    <td th:text="${stat.count}"></td>
                     <td th:text="${car.brand}"></td>
                     <td th:text="${car.model}"></td>
                     <td th:text="${car.year}"></td>
-                    <td th:text="'$' + ${#numbers.formatDecimal(car.pricePerDay, 1, 2)}"></td>
-                    <td th:text="'$' + ${#numbers.formatDecimal(car.purchasePrice, 1, 2)}"></td>
+                    <td th:text="${#numbers.formatDecimal(car.pricePerDay, 1, 2)} + ' EGP'"></td>
+                    <td th:text="${#numbers.formatDecimal(car.purchasePrice, 1, 2)} + ' EGP'"></td>
                     <td>
                         <span th:text="${car.available ? 'Yes' : 'No'}"
                               th:style="${car.available} ? 'color:#2e7d32;font-weight:600;' : 'color:#c62828;font-weight:600;'">

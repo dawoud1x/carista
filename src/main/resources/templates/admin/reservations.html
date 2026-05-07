@@ -27,8 +27,8 @@
                 </tr>
             </thead>
             <tbody>
-                <tr th:each="r : ${reservations}">
-                    <td th:text="${r.id}"></td>
+                <tr th:each="r, stat : ${reservations}">
+                    <td th:text="${stat.count}"></td>
                     <td th:text="${r.user.fullName}"></td>
                     <td th:text="${r.car.brand + ' ' + r.car.model}"></td>
                     <td>
@@ -41,7 +41,7 @@
                               th:text="${r.startDate + ' → ' + r.endDate}"></span>
                         <span th:if="${r.startDate == null}">—</span>
                     </td>
-                    <td th:text="'$' + ${#numbers.formatDecimal(r.totalPrice, 1, 2)}"></td>
+                    <td th:text="${#numbers.formatDecimal(r.totalPrice, 1, 2)} + ' EGP'"></td>
                     <td>
                         <span class="badge"
                               th:classappend="'badge-' + ${r.status.name().toLowerCase()}"

@@ -16,8 +16,8 @@
             <h3 th:text="${car.brand + ' ' + car.model}"></h3>
             <p>Year: <strong th:text="${car.year}"></strong></p>
             <p th:text="${car.description}"></p>
-            <div class="price">Rent: $<span th:text="${#numbers.formatDecimal(car.pricePerDay, 1, 2)}"></span>/day</div>
-            <div class="price" style="color:#1a237e;">Buy: $<span th:text="${#numbers.formatDecimal(car.purchasePrice, 1, 2)}"></span></div>
+            <div class="price">Rent: <span th:text="${#numbers.formatDecimal(car.pricePerDay, 1, 2)}"></span> EGP/day</div>
+            <div class="price" style="color:#1a237e;">Buy: <span th:text="${#numbers.formatDecimal(car.purchasePrice, 1, 2)}"></span> EGP</div>
             <div class="actions">
                 <a th:href="@{/user/cars/{id}(id=${car.id})}" class="btn btn-primary">View &amp; Book</a>
             </div>
